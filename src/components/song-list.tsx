@@ -40,7 +40,7 @@ const List = ({ songs }: { songs: Song[] }) => {
  */
 const IsProcessing = () => {
 
-    const index = [1, 2, 3, 4, 5]
+    const index = [1, 2, 3, 4, 5 , 6 , 7 , 8 , 9 , 10]
 
     return index.map((v) => (
         <div key={v} className='border-glow h-40 rounded-2xl'>
