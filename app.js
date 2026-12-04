@@ -9,7 +9,10 @@ export const __dirname = dirname(__filename);
 
 export const app = express();
 export const port = 3000;
-export const dbFile = join(__dirname, 'db.json');
+// En producción se puede apuntar a un disco persistente con DB_FILE=/ruta/db.json
+export const dbFile = process.env.DB_FILE || join(__dirname, 'db.json');
+// Datos iniciales (semilla) que se cargan si la base de datos está vacía
+export const seedFile = join(__dirname, 'seed.json');
 
 // Cambia la estructura inicial según lo que necesite tu app
 export const defaultData = [];

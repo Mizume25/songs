@@ -1,0 +1,65 @@
+[
+  {
+    "id": "1",
+    "name": "Lovin Lowly",
+    "author": "Temachi",
+    "gender": "Indie / Lo-fi",
+    "description": null,
+    "like": true,
+    "cover_url": "https://imgs.search.brave.com/NiOgHftbFVNToLV-KviVy2Ia1Vmi25IvFDfw_JxJHIM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/aW5keWNvbGxlY3Rv/cnNlbXBvcml1bS5j/b20vY2RuL3Nob3Av/ZmlsZXMvNDUzMDUx/OC0zNjc0MjE4Lmpw/Zz92PTE3OTU0ODEw/MzYmd2lkdGg9MTA5/Ng"
+  },
+  {
+    "id": "2",
+    "name": "Body Talks",
+    "author": "The Struts",
+    "gender": "Rock",
+    "description": null,
+    "like": true,
+    "cover_url": "https://imgs.search.brave.com/9qd4M_gAcWbYNY0EELslbVg27GIMCfuczPhv1rwDKnY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/bm1lLmNvbS93cC1j/b250ZW50L3VwbG9h/ZHMvMjAyMy8wOC9U/aGVTdHJ1dHMtUHJl/dHR5LVZpY2lvdXMt/YWxidW0tY292ZXIu/anBn"
+  },
+  {
+    "id": "3",
+    "name": "The Seventh",
+    "author": "Inoha",
+    "gender": "Indie / Alternative",
+    "description": null,
+    "like": true,
+    "cover_url": "https://imgs.search.brave.com/bwaa1NVFxqZvGlEjttdMg4C8fb7NZRzzPwot6znumt4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMuZ2VuaXVzLmNv/bS9lNDBkOGU2Mzg1/YjM2ODcxMTg1ZTdm/MDY4NGEzZmE4YS42/MzN4NjMzeDEucG5n"
+  },
+  {
+    "id": "4",
+    "name": "Not Yours",
+    "author": "TV Girl",
+    "gender": "Indie Pop / Lo-fi",
+    "description": null,
+    "like": false,
+    "cover_url": "https://imgs.search.brave.com/bycQ6-v9AtRzcKIN6O3_CkRFYXhKxLKuaDjjM_TWHwc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4u/Y292ZXJhdGxhcy5j/b20vaW1hZ2UvdGh1/bWIvTXVzaWMxMjIv/djQvZjcvNDgvMWIv/Zjc0ODFiZTctZjg3/OS02NGRlLWZjY2It/OWE0NjRhYTc1MDZm/LzE5MDM5NDMxMDUw/OV9jb3Zlci5qcGcv/NjAweDYwMGJiLmpw/Zw"
+  },
+  {
+    "id": "5",
+    "name": "Eyes Without a Face",
+    "author": "Billy Idol",
+    "gender": "New Wave / Rock",
+    "description": null,
+    "like": true,
+    "cover_url": "https://imgs.search.brave.com/JVDthEUGBnoN6DefkoeeWnuNGurmNCRM4mCXdWlsQ9w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/dWRpc2NvdmVybXVz/aWMuY29tL3dwLWNv/bnRlbnQvdXBsb2Fk/cy8yMDI0LzA0L2Jp/bGx5aWRvbC1yZWJl/bC0zMDAwRFBJMzAw/UkdCMTAwMDIxMjQ4/MS04MjB4ODIwLmpw/Zw"
+  },
+  {
+    "id": "6",
+    "name": "Purple Rain",
+    "author": "Prince",
+    "gender": "Pop / Rock / R&B",
+    "description": null,
+    "like": true,
+    "cover_url": "https://imgs.search.brave.com/SllGVGOVi0COKpSW2WsGDXBf82YnTwi3-LkCMyrGrwc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL00v/TVY1Qk0ySTFOVEpo/WTJJdFkyUTFaaTAw/TVdaa0xUZzRNVFl0/WW1ZeU5qWXdORGRs/WVRFMFhrRXlYa0Zx/Y0djQC5qcGc"
+  },
+  {
+    "id": "7",
+    "name": "Amar y Querer",
+    "author": "Jose Jose",
+    "gender": "Pop latino / Música latina",
+    "description": "Descripcion de ejemplo",
+    "like": true,
+    "cover_url": "https://imgs.search.brave.com/h8f70lkO3c05jq0MphXTVQ_wk81VJvh1iQDAwXJZCks/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NzFNLW0yeWNPZkwu/anBn"
+  }
+]

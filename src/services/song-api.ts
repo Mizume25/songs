@@ -5,7 +5,7 @@ import { request } from './api'
 import type { Song, EditSong } from '../types/definitions'
 
 /** Datos necesarios para crear una canción (el id lo pone el backend) */
-export type NewSong = Omit<Song, 'id'>
+export type NewSong = Omit<Song, 'id' | 'cover_url'> & { cover_url?: string | null }
 
 export const SongApi = {
   /** GET /api/index → todas las canciones */

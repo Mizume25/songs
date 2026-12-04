@@ -3,7 +3,8 @@
  */
 import express from 'express';
 import { join } from 'path';
-import { app, db, defaultData, dbFile, port, __dirname } from './app.js';
+import { readFile } from 'fs/promises';
+import { app, db, dbFile, seedFile, port, __dirname } from './app.js';
 
 /**
  * Funciones de consultas
@@ -75,7 +76,14 @@ app.patch('/api/songs/:id/like', async (request, response) => {
 
 async function initializeDB() {
     await db.read();
-    db.data ||= defaultData;
+
+    // Si el archivo no existe, está vacío o no es un array, se carga la semilla
+    if (!Array.isArray(db.data) || db.data.length === 0) {
+        const seed = JSON.parse(await readFile(seedFile, 'utf-8'));
+        db.data = seed;
+        console.log(`Base de datos vacía: cargadas ${seed.length} canciones desde seed.json`);
+    }
+
     await db.write();
 }
 

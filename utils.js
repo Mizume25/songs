@@ -13,10 +13,14 @@ export const SongRest = {
         return db.data;
     },
     post: async (req, res) => {
-    const { name, author, gender, description = null, like = false } = req.body;
+    const { name, author, gender, description = null, like = false, cover_url = null } = req.body;
 
     if (!name || !author || !gender) {
         return res.status(400).json({ error: 'Falta algún dato importante para agregar una canción :(' });
+    }
+
+    if (cover_url !== null && typeof cover_url !== 'string') {
+        return res.status(400).json({ error: 'cover_url debe ser una URL (texto)' });
     }
 
     await db.read();
@@ -31,6 +35,7 @@ export const SongRest = {
         gender,
         description,
         like,
+        cover_url,
     };
 
     db.data.push(song);
@@ -63,7 +68,7 @@ export const SongRest = {
     }
 
     // Solo se pueden cambiar estos campos (el id nunca)
-    const allowed = ['name', 'author', 'gender', 'description', 'like'];
+    const allowed = ['name', 'author', 'gender', 'description', 'like', 'cover_url'];
     for (const key of allowed) {
         if (req.body[key] !== undefined) song[key] = req.body[key];
     }
