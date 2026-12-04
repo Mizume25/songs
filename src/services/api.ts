@@ -2,8 +2,12 @@
  * @fileoverview Meta función de fetch: todas las llamadas HTTP pasan por aquí
  */
 
-/** Vite redirige /api → http://localhost:3000 */
-const BASE_URL = '/api'
+/**
+ * En desarrollo Vite redirige /api → http://localhost:3000.
+ * En producción, si el frontend y la API están en dominios distintos,
+ * define VITE_API_URL (p. ej. https://mi-api.onrender.com/api) al hacer el build.
+ */
+const BASE_URL = import.meta.env.VITE_API_URL ?? '/api'
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
 
@@ -40,6 +44,16 @@ export async function request<T>(
   })
 
   const text = await res.text()
+
+  // Si llega HTML en vez de JSON, la petición no está llegando a Express
+  const isJson = res.headers.get('content-type')?.includes('application/json')
+  if (text && !isJson) {
+    throw new ApiError(
+      res.status,
+      `${method} ${BASE_URL}${path} no devolvió JSON (status ${res.status}). ¿Está el backend accesible en ${BASE_URL}?`,
+    )
+  }
+
   const data = text ? JSON.parse(text) : undefined
 
   if (!res.ok) {

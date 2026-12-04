@@ -4,6 +4,7 @@
 import express from 'express';
 import { join } from 'path';
 import { readFile } from 'fs/promises';
+import { existsSync } from 'fs';
 import { app, db, dbFile, seedFile, port, __dirname } from './app.js';
 
 /**
@@ -13,7 +14,42 @@ import { app, db, dbFile, seedFile, port, __dirname } from './app.js';
 import { SongRest } from './utils.js';
 
 app.use(express.json());
+
+// Log de cada petición a la API: así ves en los logs del hosting si llegan
+app.use('/api', (request, response, next) => {
+    response.on('finish', () => {
+        console.log(`[API] ${request.method} ${request.originalUrl} → ${response.statusCode}`);
+    });
+    next();
+});
+
+// Frontend compilado (npm run build genera dist/)
+const distDir = join(__dirname, 'dist');
+app.use(express.static(distDir));
 app.use(express.static(join(__dirname, 'public')));
+
+/**
+ * Diagnóstico: abre /api/status en el navegador para ver qué archivo usa
+ * el servidor, si existe y cuántas canciones tiene en memoria y en disco.
+ */
+app.get('/api/status', async (request, response) => {
+    let onDisk = null;
+    try {
+        onDisk = JSON.parse(await readFile(dbFile, 'utf-8')).length;
+    } catch (e) {
+        onDisk = `error: ${e.message}`;
+    }
+    response.json({
+        dbFile,
+        dbFileExists: existsSync(dbFile),
+        songsInMemory: Array.isArray(db.data) ? db.data.length : db.data,
+        songsOnDisk: onDisk,
+        seedFileExists: existsSync(seedFile),
+        distExists: existsSync(distDir),
+        nodeEnv: process.env.NODE_ENV ?? null,
+        uptimeSeconds: Math.round(process.uptime()),
+    });
+});
 
 
 
@@ -74,8 +110,18 @@ app.patch('/api/songs/:id/like', async (request, response) => {
     }
 });
 
+// Cualquier ruta que no sea de la API devuelve el index.html del frontend
+app.use((request, response, next) => {
+    if (request.method !== 'GET' || request.path.startsWith('/api')) return next();
+    const indexHtml = join(distDir, 'index.html');
+    if (!existsSync(indexHtml)) return next();
+    response.sendFile(indexHtml);
+});
+
 async function initializeDB() {
+    console.log('Leyendo base de datos desde:', dbFile, '| existe:', existsSync(dbFile));
     await db.read();
+    console.log('Canciones leídas:', Array.isArray(db.data) ? db.data.length : db.data);
 
     // Si el archivo no existe, está vacío o no es un array, se carga la semilla
     if (!Array.isArray(db.data) || db.data.length === 0) {

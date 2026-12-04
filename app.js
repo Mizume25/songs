@@ -8,7 +8,8 @@ export const __filename = fileURLToPath(import.meta.url);
 export const __dirname = dirname(__filename);
 
 export const app = express();
-export const port = 3000;
+// Los hostings (Render, Railway...) asignan el puerto con la variable PORT
+export const port = Number(process.env.PORT) || 3000;
 // En producción se puede apuntar a un disco persistente con DB_FILE=/ruta/db.json
 export const dbFile = process.env.DB_FILE || join(__dirname, 'db.json');
 // Datos iniciales (semilla) que se cargan si la base de datos está vacía
