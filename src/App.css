@@ -1,0 +1,12 @@
+:root {
+  --bg-primary: hsl(33, 96%, 26%);
+  --bg-primary-foreground: hsl(33, 43%, 62%);
+  --bg-secondary: hsl(33, 94%, 13%);
+  --bg-secondary-foreground: hsl(33, 85%, 87%);
+  --bg-tertiary: hsl(35, 86%, 5%);
+  --bg-tertiary-foreground: hsl(0, 0%, 100%);
+
+
+  --bg-card:hsl(33, 100%, 31%);
+  --bg-muted-card:hsl(0, 0%, 48%);
+}
